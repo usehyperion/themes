@@ -1,0 +1,146 @@
+/* ------------------------------------------------------------------------ */
+/* Check boxes, radio buttons, switches, sliders, meters                    */
+/* ------------------------------------------------------------------------ */
+
+[data-slot="checkbox"] {
+	width: 13px;
+	height: 13px;
+	border: 0;
+	background: var(--w95-window);
+	color: var(--w95-text);
+	box-shadow: var(--w95-field);
+
+	&:hover:not([data-disabled]) {
+		border: 0;
+	}
+
+	&[data-checked] {
+		border: 0;
+		background: var(--w95-window)
+			url("../icons/check.svg")
+			center / 7px 7px no-repeat;
+	}
+
+	&[data-indeterminate] {
+		border: 0;
+		background: var(--w95-window) var(--w95-dither);
+	}
+
+	&[data-disabled] {
+		opacity: 1;
+		background-color: var(--w95-face);
+	}
+
+	& [data-slot="checkbox-indicator"] {
+		display: none;
+	}
+}
+
+[data-slot="radio"] {
+	width: 12px;
+	height: 12px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--w95-window);
+	box-shadow:
+		inset 1px 1px var(--w95-shadow),
+		inset -1px -1px var(--w95-hilite),
+		inset 2px 2px var(--w95-dark),
+		inset -2px -2px var(--w95-light);
+
+	&:hover:not([data-disabled]),
+	&[data-checked] {
+		border: 0;
+		background: var(--w95-window);
+	}
+
+	&[data-disabled] {
+		opacity: 1;
+		background: var(--w95-face);
+	}
+}
+
+[data-slot="radio-indicator"] {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--w95-text);
+}
+
+/* No switches in 1995: render them as a little latch. */
+[data-slot="switch"] {
+	width: 28px;
+	height: 14px;
+	padding: 2px;
+	border: 0;
+	background: var(--w95-window);
+	box-shadow: var(--w95-field);
+
+	&[data-checked] {
+		border: 0;
+		background: var(--w95-navy);
+	}
+
+	&[data-disabled] {
+		opacity: 1;
+		background: var(--w95-face);
+	}
+}
+
+[data-slot="switch-thumb"] {
+	width: 12px;
+	height: 10px;
+	background: var(--w95-face);
+	box-shadow: var(--w95-raised);
+
+	&[data-checked] {
+		background: var(--w95-face);
+	}
+}
+
+/* Trackbar: a sunken groove with a rectangular thumb */
+[data-slot="slider-control"] > span:first-child {
+	height: 4px;
+	border: 0;
+	background: var(--w95-window);
+	box-shadow: var(--w95-field);
+}
+
+[data-slot="slider-indicator"] {
+	background: transparent;
+}
+
+[data-slot="slider-track"] > span {
+	background: transparent;
+}
+
+[data-slot="slider-track"] > span[class*="top-1/2"] {
+	width: 1px;
+	height: 4px;
+	top: calc(50% + 9px);
+	border-radius: 0;
+	background: var(--w95-text);
+	scale: none;
+}
+
+[data-slot="slider-thumb"] > span:last-child {
+	width: 11px;
+	height: 21px;
+	background: var(--w95-face);
+	box-shadow: var(--w95-raised);
+}
+
+/* Progress bars (poll and prediction results) */
+[data-slot="meter"] {
+	height: 12px;
+}
+
+[data-slot="meter-track"] {
+	padding: 2px;
+	background: var(--w95-window);
+	box-shadow: var(--w95-thin-sunken);
+}
+
+[data-slot="meter-indicator"] {
+	background: repeating-linear-gradient(90deg, var(--w95-navy) 0 6px, transparent 6px 8px);
+}

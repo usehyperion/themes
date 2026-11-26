@@ -1,0 +1,33 @@
+/* ------------------------------------------------------------------------ */
+/* Settings                                                                 */
+/* ------------------------------------------------------------------------ */
+
+#settings-tabs {
+	background: var(--w95-face);
+}
+
+#settings-tabs > div:last-child {
+	margin: 4px 4px 4px 0;
+	border: 0;
+	background: var(--w95-face);
+	box-shadow: var(--w95-window-frame);
+}
+
+#settings-tabs h2 {
+	font-weight: 700;
+}
+
+#settings-tabs header > div:first-child {
+	background: var(--w95-face);
+	color: var(--w95-text);
+	box-shadow: var(--w95-raised);
+}
+
+#settings-tabs .divide-line > :not(:last-child) {
+	border-color: var(--w95-shadow);
+	box-shadow: 0 1px var(--w95-hilite);
+}
+
+[data-slot="field-description"] {
+	color: var(--fg-muted);
+}

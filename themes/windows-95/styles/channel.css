@@ -1,0 +1,129 @@
+/* ------------------------------------------------------------------------ */
+/* Channel: stream header, chat, and input                                  */
+/* ------------------------------------------------------------------------ */
+
+.channel {
+	background: var(--w95-face);
+}
+
+.stream-header {
+	height: 26px;
+	gap: 2px;
+	padding-inline: 2px;
+	border: 0;
+	background: var(--w95-face);
+	box-shadow:
+		inset 0 -1px var(--w95-hilite),
+		inset 0 -2px var(--w95-shadow);
+}
+
+.stream-title {
+	height: 20px;
+
+	&:hover,
+	&[aria-expanded="true"] {
+		background: transparent;
+		box-shadow: var(--w95-thin-raised);
+	}
+
+	&:active,
+	&[aria-expanded="true"] {
+		box-shadow: var(--w95-thin-sunken);
+	}
+}
+
+/* Uptime and viewer count are status-bar panels. */
+.stream-uptime,
+.viewer-count {
+	height: 20px;
+	padding-inline: 6px;
+	color: var(--w95-text);
+	background: var(--w95-face);
+	box-shadow: var(--w95-thin-sunken);
+
+	&:hover {
+		background: var(--w95-face);
+		box-shadow: var(--w95-thin-sunken);
+	}
+
+	& svg {
+		color: var(--w95-text);
+	}
+}
+
+/* The chat log is a sunken white text field. */
+.channel > .grow {
+	margin: 3px 3px 0;
+	padding: 2px;
+	background: var(--w95-window);
+	box-shadow: var(--w95-field);
+}
+
+.chat {
+	line-height: 18px;
+}
+
+.message-body:hover {
+	background: var(--tint);
+}
+
+.timestamp {
+	color: var(--fg-muted);
+}
+
+.chat-separator {
+	color: var(--w95-shadow);
+
+	&::before,
+	&::after {
+		height: 0;
+		background: transparent;
+		border-top: 1px dotted currentColor;
+	}
+
+	&.new-separator {
+		color: var(--w95-navy);
+	}
+
+	&.live-separator {
+		color: var(--live);
+	}
+}
+
+.jump-button {
+	height: 23px;
+	padding-inline: 8px;
+	gap: 4px;
+}
+
+/* Floating message toolbar */
+.quick-actions {
+	padding: 3px;
+	gap: 1px;
+	border: 0;
+	background: var(--w95-face);
+	box-shadow: var(--w95-window-frame);
+
+	& [data-slot="separator"] {
+		height: 100%;
+	}
+}
+
+.channel > .p-2 {
+	padding: 4px 3px 3px;
+}
+
+.chat-input {
+	height: 26px;
+	border: 0;
+	background: var(--w95-window);
+	box-shadow: var(--w95-field);
+
+	& input {
+		padding-inline: 6px;
+	}
+}
+
+.chat-input-footer {
+	padding-inline: 2px;
+}

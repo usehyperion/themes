@@ -1,0 +1,104 @@
+/* ------------------------------------------------------------------------ */
+/* Buttons                                                                  */
+/* ------------------------------------------------------------------------ */
+
+/* Push buttons: default, secondary, outline, and destructive variants */
+[class~="bg-fg"][class~="text-fg-inverse"],
+[class~="shadow-raised"],
+[class~="not-disabled:not-aria-disabled:hover:border-line-strong"],
+[class~="bg-danger/12"],
+.jump-button,
+[data-slot="number-input-decrement"],
+[data-slot="number-input-increment"] {
+	border: 0;
+	background: var(--w95-face);
+	color: var(--w95-text);
+	font-weight: 400;
+	box-shadow: var(--w95-raised);
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: var(--w95-face);
+		border: 0;
+		color: var(--w95-text);
+	}
+
+	&:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		box-shadow: var(--w95-pressed);
+
+		& > * {
+			translate: 1px 1px;
+		}
+	}
+}
+
+/* Push buttons need breathing room the pixel font doesn't give them. */
+[class~="bg-fg"][class~="text-fg-inverse"]:not([class*="size-"]),
+[class~="shadow-raised"]:not([class*="size-"]),
+[class~="not-disabled:not-aria-disabled:hover:border-line-strong"]:not([class*="size-"]),
+[class~="bg-danger/12"]:not([class*="size-"]) {
+	min-width: 75px;
+	padding-inline: 10px;
+}
+
+/* The default (primary) button carries the thick black frame. */
+[class~="bg-fg"][class~="text-fg-inverse"] {
+	box-shadow:
+		inset 0 0 0 1px var(--w95-dark),
+		inset -2px -2px var(--w95-dark),
+		inset 2px 2px var(--w95-hilite),
+		inset -3px -3px var(--w95-shadow),
+		inset 3px 3px var(--w95-light);
+
+	&:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		box-shadow:
+			inset 0 0 0 1px var(--w95-dark),
+			inset 0 0 0 2px var(--w95-shadow);
+	}
+}
+
+[class~="bg-danger/12"] {
+	color: var(--danger);
+}
+
+/* Ghost buttons become flat toolbar buttons that pop up on hover. */
+[class~="data-open:bg-surface-3"] {
+	background: transparent;
+	color: var(--w95-text);
+	box-shadow: none;
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: transparent;
+		color: var(--w95-text);
+		box-shadow: var(--w95-thin-raised);
+	}
+
+	&:active:not(:disabled, [data-disabled], [aria-disabled="true"]),
+	&[aria-expanded="true"],
+	&[data-open] {
+		background: transparent;
+		box-shadow: var(--w95-thin-sunken);
+
+		& > * {
+			translate: 1px 1px;
+		}
+	}
+}
+
+/* Disabled controls use the etched gray-text look. */
+button:disabled,
+button[data-disabled],
+button[aria-disabled="true"],
+[data-slot="button"][data-disabled] {
+	opacity: 1;
+	color: var(--w95-gray-text);
+	text-shadow: 1px 1px 0 var(--w95-hilite);
+
+	& svg {
+		filter: drop-shadow(1px 1px 0 var(--w95-hilite));
+	}
+}
+
+/* Inline text buttons read as hyperlinks. */
+[class~="decoration-dotted"] {
+	color: #0000ff;
+}

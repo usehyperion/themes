@@ -1,0 +1,43 @@
+/* ------------------------------------------------------------------------ */
+/* Sidebar                                                                  */
+/* ------------------------------------------------------------------------ */
+
+.sidebar {
+	background: var(--w95-face);
+}
+
+.sidebar [data-slot="separator"] {
+	width: auto;
+	margin: 2px 4px;
+}
+
+.channel-list-item {
+	margin: 1px 2px;
+	padding: 4px;
+
+	&:hover {
+		background: transparent;
+		box-shadow: var(--w95-thin-raised);
+	}
+
+	&:active {
+		box-shadow: var(--w95-thin-sunken);
+	}
+}
+
+/* Avatars are square, framed like desktop icons. */
+[data-slot="avatar"] {
+	border-radius: 0;
+	box-shadow: none;
+	border: 1px solid;
+	border-color: var(--w95-shadow) var(--w95-hilite) var(--w95-hilite) var(--w95-shadow);
+}
+
+main {
+	background: var(--w95-face);
+
+	&.border-l {
+		border-left: 1px solid var(--w95-shadow);
+		box-shadow: inset 1px 0 var(--w95-hilite);
+	}
+}

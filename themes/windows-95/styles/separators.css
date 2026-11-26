@@ -1,0 +1,19 @@
+/* ------------------------------------------------------------------------ */
+/* Separators                                                               */
+/* ------------------------------------------------------------------------ */
+
+/* Etched lines: a shadow line with a highlight beside it */
+[data-slot="separator"][data-orientation="horizontal"],
+[data-slot="separator"]:not([data-orientation]) {
+	height: 2px;
+	background: transparent;
+	border-top: 1px solid var(--w95-shadow);
+	border-bottom: 1px solid var(--w95-hilite);
+}
+
+[data-slot="separator"][data-orientation="vertical"] {
+	width: 2px;
+	background: transparent;
+	border-left: 1px solid var(--w95-shadow);
+	border-right: 1px solid var(--w95-hilite);
+}

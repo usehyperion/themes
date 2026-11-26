@@ -1,0 +1,15 @@
+@font-face {
+	font-family: "W95 Sans";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ms_sans_serif.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "W95 Sans";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/ms_sans_serif_bold.woff2") format("woff2");
+}

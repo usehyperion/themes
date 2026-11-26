@@ -1,0 +1,121 @@
+/* ------------------------------------------------------------------------ */
+/* Window frame and title bar                                               */
+/* ------------------------------------------------------------------------ */
+
+/* The app itself is one big window. */
+div.h-screen:has(> .title-bar) {
+	padding: 3px;
+	background: var(--w95-face);
+	box-shadow: var(--w95-window-frame);
+}
+
+.title-bar {
+	border: 0;
+	background: var(--w95-navy);
+	color: var(--w95-hilite);
+
+	/* The caption text, next to the app icon */
+	& > div:first-child {
+		gap: 6px;
+		color: var(--w95-hilite);
+
+		&::after {
+			content: "Hyperion";
+			font-weight: 700;
+			white-space: nowrap;
+			pointer-events: none;
+		}
+	}
+
+	/* Caption toolbar buttons */
+	& [class~="data-open:bg-surface-3"] {
+		width: 22px;
+		height: 20px;
+		padding: 0;
+		background: var(--w95-face);
+		color: var(--w95-text);
+		box-shadow: var(--w95-raised);
+
+		&:hover:not(:disabled, [data-disabled]) {
+			background: var(--w95-face);
+			box-shadow: var(--w95-raised);
+		}
+
+		&:active:not(:disabled, [data-disabled]),
+		&[aria-expanded="true"],
+		&[data-open] {
+			background: var(--w95-face);
+			box-shadow: var(--w95-pressed);
+		}
+	}
+
+	/* The update button keeps its warning colour. */
+	& [class~="text-warning"] {
+		color: var(--warning);
+	}
+}
+
+/* A sunken text box, like an address bar */
+.channel-search {
+	height: 22px;
+	justify-content: flex-start;
+	padding-inline: 6px;
+	background: var(--w95-window);
+	color: var(--w95-text);
+	box-shadow: var(--w95-field);
+	font-size: 11px;
+
+	&:hover {
+		background: var(--w95-window);
+	}
+
+	&:active {
+		scale: none;
+	}
+}
+
+/* Window controls (Windows only): Marlett-style caption buttons */
+.title-bar [data-control] {
+	width: 16px;
+	height: 14px;
+	margin: 0;
+	font-size: 0;
+	color: transparent;
+	background-color: var(--w95-face);
+	background-position: center;
+	background-repeat: no-repeat;
+	box-shadow: var(--w95-raised);
+
+	&:hover {
+		background-color: var(--w95-face);
+		color: transparent;
+	}
+
+	&:active {
+		box-shadow: var(--w95-pressed);
+		background-position: calc(50% + 1px) calc(50% + 1px);
+	}
+}
+
+.title-bar div:has(> [data-control]) {
+	align-items: center;
+	gap: 0;
+	padding-right: 4px;
+}
+
+.title-bar [data-control="close"] {
+	margin-left: 2px;
+	background-image: url("../icons/caption-close.svg");
+}
+
+.title-bar [data-control="close"]:hover {
+	background-color: var(--w95-face);
+}
+
+.title-bar [data-control="minimize"] {
+	background-image: url("../icons/caption-minimize.svg");
+}
+
+.title-bar [data-control="maximize"] {
+	background-image: url("../icons/caption-maximize.svg");
+}

@@ -1,0 +1,80 @@
+/* ------------------------------------------------------------------------ */
+/* Tabs and segmented controls                                              */
+/* ------------------------------------------------------------------------ */
+
+/* Segmented: a row of latching toolbar buttons */
+[data-slot="tabs-list"][data-variant="segmented"],
+[data-slot="segmented-control"] {
+	height: auto;
+	padding: 0;
+	gap: 2px;
+	border: 0;
+	background: transparent;
+}
+
+[data-slot="tabs-list"][data-variant="segmented"] > :not([data-slot="tabs-tab"]),
+[data-slot="segmented-control-indicator"] {
+	display: none;
+}
+
+[data-slot="tabs-list"][data-variant="segmented"] [data-slot="tabs-tab"],
+[data-slot="segmented-control-item"] {
+	min-height: 23px;
+	padding-inline: 8px;
+	font-weight: 400;
+	color: var(--w95-text);
+	background: var(--w95-face);
+	box-shadow: var(--w95-raised);
+
+	&:hover {
+		color: var(--w95-text);
+	}
+
+	&[data-selected],
+	&[data-checked],
+	&:active {
+		background: var(--w95-dither);
+		box-shadow: var(--w95-pressed);
+	}
+
+	&[data-disabled] {
+		opacity: 1;
+		color: var(--w95-gray-text);
+	}
+}
+
+/* Nav tabs (settings categories): a list box with a navy selection */
+[data-slot="tabs-list"][data-variant="nav"] {
+	padding: 3px;
+	gap: 0;
+	background: var(--w95-window);
+	box-shadow: var(--w95-field);
+
+	& [data-slot="tabs-tab"] {
+		height: 20px;
+		border: 0;
+		color: var(--w95-text);
+		box-shadow: none;
+		background: transparent;
+
+		&:hover:not([data-selected]) {
+			background: transparent;
+		}
+
+		&[data-selected] {
+			background: var(--w95-navy);
+			color: var(--w95-hilite);
+			box-shadow: none;
+		}
+
+		&[data-disabled] {
+			opacity: 1;
+			color: var(--w95-gray-text);
+		}
+
+		& > span:last-child:not(:first-child) {
+			background: var(--w95-face);
+			color: var(--w95-text);
+		}
+	}
+}

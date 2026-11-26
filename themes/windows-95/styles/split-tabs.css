@@ -1,0 +1,132 @@
+/* ------------------------------------------------------------------------ */
+/* Split tabs: the Win95 tab control                                        */
+/* ------------------------------------------------------------------------ */
+
+.tab-bar {
+	height: 24px;
+	align-items: flex-end;
+	border: 0;
+	padding-left: 2px;
+	background: var(--w95-face);
+	/* The page's top highlight runs under the inactive tabs. */
+	box-shadow: inset 0 -1px var(--w95-hilite);
+
+	& > div:last-child {
+		align-self: center;
+		color: var(--w95-text);
+	}
+}
+
+.tab-bar [role="tablist"] {
+	align-items: flex-end;
+}
+
+.tab {
+	position: relative;
+	height: 18px;
+	margin-bottom: 1px;
+	margin-right: -1px;
+	padding: 0 6px;
+	gap: 4px;
+	border: 0;
+	background: var(--w95-face);
+	color: var(--w95-text);
+	box-shadow:
+		inset 1px 1px var(--w95-hilite),
+		inset 2px 2px var(--w95-light),
+		inset -1px 0 var(--w95-dark),
+		inset -2px 0 var(--w95-shadow);
+	/* Clip the two top corners like the real thing */
+	clip-path: polygon(2px 0, calc(100% - 2px) 0, 100% 2px, 100% 100%, 0 100%, 0 2px);
+
+	&:hover {
+		background: var(--w95-face);
+		color: var(--w95-text);
+	}
+
+	& img {
+		width: 14px;
+		height: 14px;
+		border-radius: 0;
+	}
+
+	& > button {
+		width: 14px;
+		height: 12px;
+
+		&:hover {
+			background: var(--w95-face);
+			box-shadow: var(--w95-thin-raised);
+		}
+
+		&:active {
+			box-shadow: var(--w95-thin-sunken);
+		}
+	}
+}
+
+/* The selected tab is taller, overlaps its neighbours, and joins the page. */
+.tab[aria-selected="true"] {
+	z-index: 1;
+	height: 21px;
+	margin-bottom: 0;
+	margin-inline: -2px -1px;
+	padding-inline: 8px;
+}
+
+/* Drop target indicator while dragging tabs */
+.tab[class*="shadow-[inset_2px"] {
+	box-shadow:
+		inset 2px 0 var(--w95-navy),
+		inset 1px 1px var(--w95-hilite),
+		inset -1px 0 var(--w95-dark),
+		inset -2px 0 var(--w95-shadow);
+}
+
+/* The tab page below the strip */
+.split > .tab-bar + div {
+	padding: 2px 3px 3px 3px;
+	box-shadow:
+		inset 1px 0 var(--w95-hilite),
+		inset -1px -1px var(--w95-dark),
+		inset -2px -2px var(--w95-shadow);
+}
+
+.split-resizer {
+	background: var(--w95-face);
+
+	&:hover {
+		background: var(--w95-face);
+	}
+
+	&.cursor-col-resize {
+		box-shadow:
+			inset 1px 0 var(--w95-hilite),
+			inset -1px 0 var(--w95-shadow);
+	}
+
+	&.cursor-row-resize {
+		box-shadow:
+			inset 0 1px var(--w95-hilite),
+			inset 0 -1px var(--w95-shadow);
+	}
+}
+
+/* Empty areas show the teal desktop. */
+[data-slot="empty"].h-full {
+	border: 0;
+	background: var(--w95-desktop);
+	color: var(--w95-hilite);
+
+	& [data-slot="empty-title"],
+	& [data-slot="empty-description"] {
+		color: var(--w95-hilite);
+	}
+}
+
+[data-slot="empty-icon"] {
+	border: 0;
+	background: var(--w95-face);
+	color: var(--w95-text);
+	box-shadow: var(--w95-raised);
+}

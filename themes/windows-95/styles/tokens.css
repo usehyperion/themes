@@ -1,0 +1,112 @@
+/* ------------------------------------------------------------------------ */
+/* Palette and tokens                                                       */
+/* ------------------------------------------------------------------------ */
+
+/* Windows 95 had one appearance, so light and dark resolve to the same scheme. */
+:root,
+.light,
+.dark {
+	color-scheme: light;
+
+	/* System colours (Windows Standard scheme) */
+	--w95-face: #c0c0c0;
+	--w95-light: #dfdfdf;
+	--w95-hilite: #ffffff;
+	--w95-shadow: #808080;
+	--w95-dark: #0a0a0a;
+	--w95-window: #ffffff;
+	--w95-text: #000000;
+	--w95-navy: #000080;
+	--w95-desktop: #008080;
+	--w95-info: #ffffe1;
+	--w95-gray-text: #808080;
+
+	/* Bevels, drawn with stacked inset shadows */
+	--w95-raised:
+		inset -1px -1px var(--w95-dark), inset 1px 1px var(--w95-hilite),
+		inset -2px -2px var(--w95-shadow), inset 2px 2px var(--w95-light);
+	--w95-pressed:
+		inset -1px -1px var(--w95-hilite), inset 1px 1px var(--w95-dark),
+		inset -2px -2px var(--w95-light), inset 2px 2px var(--w95-shadow);
+	--w95-window-frame:
+		inset -1px -1px var(--w95-dark), inset 1px 1px var(--w95-light),
+		inset -2px -2px var(--w95-shadow), inset 2px 2px var(--w95-hilite);
+	--w95-field:
+		inset -1px -1px var(--w95-hilite), inset 1px 1px var(--w95-shadow),
+		inset -2px -2px var(--w95-light), inset 2px 2px var(--w95-dark);
+	--w95-thin-raised: inset -1px -1px var(--w95-shadow), inset 1px 1px var(--w95-hilite);
+	--w95-thin-sunken: inset 1px 1px var(--w95-shadow), inset -1px -1px var(--w95-hilite);
+
+	/* 50% white/face dither, used by scrollbar tracks and latched buttons */
+	--w95-dither: url("../icons/dither.svg");
+
+	/* Hyperion tokens */
+	--surface-0: var(--w95-face);
+	--surface-1: var(--w95-face);
+	--surface-2: var(--w95-face);
+	--surface-3: var(--w95-light);
+	--surface-inset: var(--w95-window);
+
+	--line: var(--w95-shadow);
+	--line-strong: var(--w95-dark);
+
+	--fg: var(--w95-text);
+	--fg-muted: #404040;
+	--fg-faint: #505050;
+	--fg-inverse: var(--w95-hilite);
+
+	--tint: rgb(0 0 128 / 6%);
+
+	--accent: var(--w95-navy);
+	--focus: var(--w95-text);
+	--danger: #a00000;
+	--live: #c00000;
+	--success: #008000;
+	--warning: #806000;
+
+	--shadow-raised: var(--w95-raised);
+	--shadow-popup: none;
+	--backdrop: transparent;
+
+	/* Type: MS Sans Serif is an 8pt (11px) face, and only crisp at multiples of it */
+	--w95-font: "W95 Sans", "Microsoft Sans Serif", Tahoma, Arial, sans-serif;
+	--font-sans: var(--w95-font);
+	--font-geist: var(--w95-font);
+	--default-font-family: var(--w95-font);
+	--font-mono: "Courier New", Courier, monospace;
+
+	--text-caption: 11px;
+	--text-caption--line-height: 14px;
+	--text-detail: 11px;
+	--text-detail--line-height: 14px;
+	--text-body: 11px;
+	--text-body--line-height: 16px;
+	--text-title: 11px;
+	--text-title--line-height: 16px;
+	--text-display: 22px;
+	--text-display--line-height: 28px;
+
+	/* Geometry: no rounded corners anywhere in 1995 */
+	--radius-control: 0px;
+	--radius-panel: 0px;
+	--radius-xs: 0px;
+	--radius-sm: 0px;
+	--radius-md: 0px;
+	--radius-lg: 0px;
+	--radius-xl: 0px;
+	--radius-2xl: 0px;
+	--radius-3xl: 0px;
+
+	--spacing-control-sm: 20px;
+	--spacing-control: 23px;
+	--spacing-control-lg: 25px;
+}
+
+@media (prefers-contrast: more) {
+	:root,
+	.light,
+	.dark {
+		--fg-muted: var(--w95-text);
+		--fg-faint: #303030;
+	}
+}

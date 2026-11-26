@@ -1,0 +1,73 @@
+/* ------------------------------------------------------------------------ */
+/* Join dialog, emote picker, live notices, whispers                        */
+/* ------------------------------------------------------------------------ */
+
+.join-search {
+	margin: 6px 6px 2px;
+	border: 0;
+	background: var(--w95-window);
+	box-shadow: var(--w95-field);
+}
+
+.join-filters {
+	border-color: var(--w95-shadow);
+}
+
+.emote-picker-header {
+	border-color: var(--w95-shadow);
+}
+
+.emote-picker [data-slot="tabs-panel"] {
+	background: var(--w95-window);
+	box-shadow: var(--w95-field);
+	margin: 2px;
+}
+
+.live-notices-nav {
+	background: var(--w95-navy);
+	color: var(--w95-hilite);
+	border: 0;
+	font-weight: 700;
+
+	& button {
+		color: var(--w95-text);
+		background: var(--w95-face);
+		box-shadow: var(--w95-raised);
+	}
+}
+
+.pin-timer {
+	background: var(--w95-window);
+
+	& > div {
+		background: var(--w95-navy);
+	}
+}
+
+.whisper-list {
+	background: var(--w95-window);
+	border: 0;
+	box-shadow: var(--w95-field);
+	padding: 2px;
+}
+
+.whisper-list-item:hover,
+.whisper-list-item:focus-visible {
+	background: var(--w95-navy);
+	color: var(--w95-hilite);
+
+	& * {
+		color: inherit;
+	}
+}
+
+.whisper-thread {
+	background: var(--w95-window);
+	box-shadow: var(--w95-field);
+}
+
+.whisper-input {
+	border: 0;
+	background: var(--w95-window);
+	box-shadow: var(--w95-field);
+}

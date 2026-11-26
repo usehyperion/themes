@@ -1,0 +1,71 @@
+/* ------------------------------------------------------------------------ */
+/* Base                                                                     */
+/* ------------------------------------------------------------------------ */
+
+html,
+body {
+	font-family: var(--w95-font);
+	font-size: 11px;
+	-webkit-font-smoothing: none;
+	-moz-osx-font-smoothing: unset;
+	font-synthesis: none;
+}
+
+body {
+	background-color: oklch(1 0 0);
+	color: var(--w95-text);
+}
+
+*,
+*::before,
+*::after {
+	border-radius: 0;
+	transition-duration: 0s;
+	backdrop-filter: none;
+}
+
+/* Small status dots and radio buttons are the only round things allowed. */
+[class~="rounded-full"][class*="size-1"],
+[class~="rounded-full"][class*="size-2"] {
+	border-radius: 9999px;
+}
+
+::selection {
+	background: var(--w95-navy);
+	color: var(--w95-hilite);
+}
+
+a[href^="http"]:not([data-bare]) {
+	color: #0000ff;
+	text-decoration: underline;
+}
+
+a[href^="http"]:not([data-bare]):visited {
+	color: #800080;
+}
+
+code {
+	border-radius: 0;
+	background: var(--w95-window);
+	box-shadow: var(--w95-thin-sunken);
+	font-family: var(--font-mono);
+	font-size: 12px;
+}
+
+/* The classic dotted focus rectangle, drawn inside the control */
+button:focus-visible,
+a:focus-visible,
+[role="tab"]:focus-visible,
+[role="button"]:focus-visible,
+[role="radio"]:focus-visible,
+[role="checkbox"]:focus-visible,
+[role="switch"]:focus-visible {
+	outline: 1px dotted var(--w95-text);
+	outline-offset: -4px;
+}
+
+[role="radio"]:focus-visible,
+[role="checkbox"]:focus-visible,
+[role="switch"]:focus-visible {
+	outline-offset: 1px;
+}

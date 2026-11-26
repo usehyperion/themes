@@ -1,0 +1,73 @@
+/* ------------------------------------------------------------------------ */
+/* Scrollbars                                                               */
+/* ------------------------------------------------------------------------ */
+
+::-webkit-scrollbar {
+	width: 16px;
+	height: 16px;
+}
+
+::-webkit-scrollbar-track {
+	background-image: var(--w95-dither);
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--w95-face);
+	box-shadow: var(--w95-window-frame);
+}
+
+::-webkit-scrollbar-corner {
+	background: var(--w95-face);
+}
+
+::-webkit-scrollbar-button {
+	display: none;
+}
+
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+	display: block;
+	width: 16px;
+	height: 16px;
+	background-color: var(--w95-face);
+	background-repeat: no-repeat;
+}
+
+::-webkit-scrollbar-button:vertical:start:decrement {
+	background-image: url("../icons/scroll-up.svg");
+}
+
+::-webkit-scrollbar-button:vertical:end:increment {
+	background-image: url("../icons/scroll-down.svg");
+}
+
+::-webkit-scrollbar-button:horizontal:start:decrement {
+	background-image: url("../icons/scroll-left.svg");
+}
+
+::-webkit-scrollbar-button:horizontal:end:increment {
+	background-image: url("../icons/scroll-right.svg");
+}
+
+/* Respect "Hide scrollbar" in chat settings, and keep the tab strip scrollbar-free. */
+.reverse-scroll[data-scrollbar="false"] ::-webkit-scrollbar,
+.tab-bar [role="tablist"]::-webkit-scrollbar {
+	display: none;
+}
+
+/* Win95 had no scroll fades. */
+.scroll-fade {
+	mask-image: none;
+	animation: none;
+}
+
+/* ui-sdk scroll areas (the channel sidebar) */
+[data-slot="scroll-area-scrollbar"] {
+	padding: 0;
+	background-image: var(--w95-dither);
+}
+
+[data-slot="scroll-area-thumb"] {
+	background: var(--w95-face);
+	box-shadow: var(--w95-thin-raised);
+}

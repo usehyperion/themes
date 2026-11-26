@@ -1,0 +1,79 @@
+/* ------------------------------------------------------------------------ */
+/* Text fields                                                              */
+/* ------------------------------------------------------------------------ */
+
+.control-field,
+[data-slot="textarea"].control-field {
+	border: 0;
+	padding-inline: 4px;
+	background: var(--w95-window);
+	color: var(--w95-text);
+	box-shadow: var(--w95-field);
+
+	&:hover:not(:disabled, [data-disabled]) {
+		border: 0;
+	}
+
+	&:focus-visible,
+	&:focus-within:has(:focus-visible) {
+		outline: none;
+	}
+
+	&[aria-invalid="true"],
+	&[data-invalid],
+	&:has([aria-invalid="true"]) {
+		box-shadow:
+			var(--w95-field),
+			inset 0 0 0 3px var(--danger);
+	}
+
+	&:disabled,
+	&[data-disabled] {
+		opacity: 1;
+		background: var(--w95-face);
+		color: var(--w95-gray-text);
+	}
+}
+
+[data-slot="input-group-start"],
+[data-slot="input-group-end"] {
+	color: var(--w95-text);
+}
+
+/* Number input spin buttons sit inside the field. */
+[data-slot="number-input-group"] {
+	padding: 2px;
+}
+
+[data-slot="number-input-decrement"],
+[data-slot="number-input-increment"] {
+	width: 18px;
+	border: 0;
+	color: var(--w95-text);
+}
+
+/* Select: a drop-down combo box with its arrow button */
+[data-slot="select-trigger"] {
+	padding-right: 2px;
+	background-image: url("../icons/combo-arrow.svg");
+	background-position: right 2px center;
+	background-repeat: no-repeat;
+
+	& > svg {
+		width: 16px;
+		visibility: hidden;
+	}
+
+	&[data-open] {
+		background-image: url("../icons/combo-arrow-pressed.svg");
+	}
+}
+
+[data-slot="select-value"] {
+	padding: 1px 2px;
+}
+
+[data-slot="select-trigger"]:focus-visible [data-slot="select-value"] {
+	background: var(--w95-navy);
+	color: var(--w95-hilite);
+}
