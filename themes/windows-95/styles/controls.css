@@ -36,7 +36,12 @@
 	}
 }
 
-[data-slot="radio"] {
+/*
+ * Standard radio buttons only. The theme picker's preview cards are radios too
+ * (data-slot="radio"), but they hold plain <span>s; a standard radio holds
+ * nothing but its indicator, which carries its own data-slot.
+ */
+[data-slot="radio"]:not(:has(> span:not([data-slot]))) {
 	width: 12px;
 	height: 12px;
 	border: 0;
@@ -58,13 +63,13 @@
 		opacity: 1;
 		background: var(--w95-face);
 	}
-}
 
-[data-slot="radio-indicator"] {
-	width: 4px;
-	height: 4px;
-	border-radius: 50%;
-	background: var(--w95-text);
+	& [data-slot="radio-indicator"] {
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: var(--w95-text);
+	}
 }
 
 /* No switches in 1995: render them as a little latch. */
