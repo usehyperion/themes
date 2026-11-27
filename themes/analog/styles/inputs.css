@@ -1,0 +1,253 @@
+/* ------------------------------------------------------------------------ */
+/* Fields and selection controls                                            */
+/* ------------------------------------------------------------------------ */
+
+/* Text fields are recessed wells. Focus lights a mint LED ring. */
+.control-field {
+	border: 0;
+	background: var(--an-well);
+	box-shadow: var(--an-well-shadow);
+
+	&:hover:not(:disabled, [data-disabled]) {
+		border: 0;
+	}
+
+	&:focus-visible,
+	&:focus-within:has(:focus-visible) {
+		outline: none;
+		box-shadow:
+			var(--an-well-shadow),
+			0 0 0 2px var(--an-led),
+			0 0 10px rgb(63 242 207 / 45%);
+	}
+
+	&[aria-invalid="true"],
+	&[data-invalid],
+	&:has([aria-invalid="true"]) {
+		box-shadow:
+			var(--an-well-shadow),
+			0 0 0 2px var(--an-red-led);
+	}
+}
+
+/* Select: a cap with a little LCD-dark arrow window */
+[data-slot="select-trigger"] {
+	background: var(--an-cap);
+	color: var(--an-cap-text);
+	box-shadow: var(--an-cap-shadow);
+
+	&:hover:not(:disabled, [data-disabled]) {
+		background: var(--an-cap-hover);
+	}
+
+	&[data-open] {
+		box-shadow: var(--an-cap-pressed);
+	}
+
+	& .select-icon {
+		width: 18px;
+		height: 18px;
+		padding: 3px;
+		border-radius: 4px;
+		background: var(--an-lcd);
+		color: var(--an-lcd-text);
+		box-shadow: var(--an-lcd-shadow);
+	}
+}
+
+[data-slot="number-input-group"] {
+	padding: 3px;
+	gap: 3px;
+}
+
+[data-slot="number-input-decrement"],
+[data-slot="number-input-increment"] {
+	height: 100%;
+	border-radius: 5px;
+}
+
+/* Check boxes are keys in a dark tray; checked lights the mint LED. */
+[data-slot="checkbox"] {
+	width: 18px;
+	height: 18px;
+	border: 0;
+	border-radius: 5px;
+	background: var(--an-tray);
+	color: transparent;
+	box-shadow: var(--an-tray-shadow);
+
+	&:hover:not([data-disabled]) {
+		border: 0;
+	}
+
+	&[data-checked] {
+		border: 0;
+		background:
+			radial-gradient(circle, var(--an-led) 0 3px, rgb(63 242 207 / 45%) 4px, transparent 7px),
+			var(--an-tray);
+	}
+
+	&[data-indeterminate] {
+		border: 0;
+		background:
+			linear-gradient(var(--an-led), var(--an-led)) center / 8px 2px no-repeat,
+			var(--an-tray);
+	}
+
+	/* The LED replaces the check mark. */
+	& [data-slot="checkbox-indicator"] {
+		visibility: hidden;
+	}
+}
+
+/*
+ * Standard radio buttons only. The theme picker's preview cards are radios too
+ * (data-slot="radio"), but they hold plain <span>s; a standard radio holds
+ * nothing but its indicator, which carries its own data-slot.
+ */
+[data-slot="radio"]:not(:has(> span:not([data-slot]))) {
+	width: 18px;
+	height: 18px;
+	border: 0;
+	background: var(--an-tray);
+	box-shadow: var(--an-tray-shadow);
+
+	&:hover:not([data-disabled]),
+	&[data-checked] {
+		border: 0;
+		background: var(--an-tray);
+	}
+
+	& [data-slot="radio-indicator"] {
+		width: 7px;
+		height: 7px;
+		background: var(--an-led);
+		box-shadow: var(--an-led-glow);
+	}
+}
+
+/* Switches: a cap sliding in a recessed slot, with an LED on the cap when on */
+[data-slot="switch"] {
+	width: 40px;
+	height: 22px;
+	padding: 0 3px;
+	border: 0;
+	background: var(--an-tray);
+	box-shadow: var(--an-tray-shadow);
+
+	&[data-checked] {
+		border: 0;
+		background: var(--an-tray);
+	}
+}
+
+[data-slot="switch-thumb"] {
+	width: 16px;
+	height: 16px;
+	background: var(--an-cap);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 70%),
+		0 0 0 1px rgb(0 0 0 / 40%),
+		0 2px 3px rgb(0 0 0 / 45%);
+
+	&[data-checked] {
+		translate: 18px 0;
+		background:
+			radial-gradient(circle, var(--an-led) 0 2.5px, rgb(63 242 207 / 50%) 3.5px, transparent 5.5px),
+			var(--an-cap);
+	}
+
+	&[data-checked]:dir(rtl) {
+		translate: -18px 0;
+	}
+}
+
+/* Slider: a dark groove, a lit LED strip, and a knob with a mint pointer */
+.slider-rail {
+	height: 8px;
+	border: 0;
+	background: var(--an-tray);
+	box-shadow: var(--an-tray-shadow);
+}
+
+/* The track is 16px tall; centre the 4px strip and preview inside it. */
+[data-slot="slider-indicator"] {
+	height: 4px;
+	margin-top: 6px;
+	background: var(--an-led);
+	box-shadow: var(--an-led-glow);
+}
+
+.slider-preview {
+	top: 6px;
+	height: 4px;
+	background: rgb(63 242 207 / 30%);
+}
+
+.slider-tick {
+	width: 2px;
+	height: 2px;
+	background: var(--an-tray-text);
+}
+
+.slider-knob {
+	width: 22px;
+	height: 22px;
+	background:
+		linear-gradient(var(--an-led), var(--an-led)) center 3px / 2px 6px no-repeat,
+		var(--an-cap);
+	box-shadow: var(--an-cap-shadow);
+}
+
+/* Meters are segmented LED bars, like a VU meter. */
+[data-slot="meter"] {
+	height: 10px;
+}
+
+[data-slot="meter-track"] {
+	padding: 2px;
+	border-radius: 4px;
+	background: var(--an-tray);
+	box-shadow: var(--an-tray-shadow);
+}
+
+[data-slot="meter-indicator"] {
+	border-radius: 1px;
+	background: repeating-linear-gradient(90deg, var(--an-led) 0 5px, transparent 5px 7px);
+	filter: drop-shadow(0 0 3px rgb(63 242 207 / 70%));
+}
+
+/* Segmented controls: a dark tray with one key standing up */
+[data-slot="tabs-list"][data-variant="segmented"],
+[data-slot="segmented-control"] {
+	border: 0;
+	padding: 3px;
+	background: var(--an-tray);
+	box-shadow: var(--an-tray-shadow);
+}
+
+[data-slot="tabs-list"][data-variant="segmented"] > :not([data-slot="tabs-tab"]),
+[data-slot="segmented-control-indicator"] {
+	border: 0;
+	border-radius: 6px;
+	background: var(--an-key);
+	box-shadow: var(--an-key-shadow);
+}
+
+[data-slot="tabs-list"][data-variant="segmented"] [data-slot="tabs-tab"],
+[data-slot="segmented-control-item"] {
+	color: var(--an-tray-text);
+	font-family: var(--an-mono);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+
+	&:hover {
+		color: var(--an-tray-text);
+	}
+
+	&:is([data-selected], [data-checked]) {
+		color: var(--an-key-text);
+	}
+}

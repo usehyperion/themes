@@ -1,0 +1,213 @@
+/* ------------------------------------------------------------------------ */
+/* Palette and tokens                                                       */
+/* Light mode is a matte aluminum panel; dark mode is anodized black.      */
+/* ------------------------------------------------------------------------ */
+
+:root,
+.light {
+	color-scheme: light;
+
+	/* The panel, with a faint dot grid */
+	--an-panel: linear-gradient(180deg, #cdcdcd 0%, #c1c1c1 100%);
+	--an-panel-raised: linear-gradient(180deg, #d4d4d4 0%, #c6c6c6 100%);
+	--an-dots: rgb(0 0 0 / 7%);
+
+	/* Convex caps: buttons and knobs */
+	--an-cap: linear-gradient(180deg, #f2f2f2 0%, #d6d6d6 55%, #bfbfbf 100%);
+	--an-cap-hover: linear-gradient(180deg, #f8f8f8 0%, #dddddd 55%, #c6c6c6 100%);
+	--an-cap-text: #1a1a1a;
+	--an-cap-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 95%),
+		inset 0 -2px 3px rgb(0 0 0 / 14%),
+		0 0 0 1px rgb(0 0 0 / 16%),
+		0 2px 3px rgb(0 0 0 / 22%),
+		0 7px 12px -6px rgb(0 0 0 / 35%);
+	--an-cap-pressed:
+		inset 0 2px 4px rgb(0 0 0 / 22%),
+		inset 0 0 0 1px rgb(0 0 0 / 18%),
+		0 1px 0 rgb(255 255 255 / 55%);
+
+	/* The primary key is the dark one, like the inspiration's first knob */
+	--an-primary: linear-gradient(180deg, #555 0%, #333 55%, #222 100%);
+	--an-primary-text: #f2f2f2;
+
+	/* Dark recessed trays, and the grey keys that sit in them */
+	--an-tray: #2a2a2a;
+	--an-tray-shadow:
+		inset 0 2px 4px rgb(0 0 0 / 55%),
+		inset 0 0 0 1px rgb(0 0 0 / 60%),
+		0 1px 0 rgb(255 255 255 / 55%);
+	--an-tray-text: #cfcfcf;
+	--an-key: radial-gradient(circle at 50% 42%, rgb(255 255 255 / 18%), transparent 62%),
+		linear-gradient(180deg, #b6b6b6 0%, #9d9d9d 100%);
+	--an-key-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 45%),
+		inset 0 -1px 0 rgb(0 0 0 / 25%),
+		0 1px 2px rgb(0 0 0 / 50%);
+	--an-key-text: #1a1a1a;
+
+	/* Light recessed wells: text fields and the chat screen */
+	--an-well: #dadada;
+	--an-screen: #e7e7e4;
+	--an-well-shadow:
+		inset 0 2px 5px rgb(0 0 0 / 22%),
+		inset 0 0 0 1px rgb(0 0 0 / 13%),
+		0 1px 0 rgb(255 255 255 / 65%);
+
+	/* LCD readouts */
+	--an-lcd: #1d201f;
+	--an-lcd-text: #d6e4dd;
+	--an-lcd-shadow:
+		inset 0 2px 4px rgb(0 0 0 / 70%),
+		inset 0 0 0 1px rgb(0 0 0 / 70%),
+		0 1px 0 rgb(255 255 255 / 55%);
+
+	/* Engraved rules */
+	--an-engrave-dark: rgb(0 0 0 / 16%);
+	--an-engrave-light: rgb(255 255 255 / 60%);
+
+	/* Screws for plate corners */
+	--an-screw: radial-gradient(circle, #7a7a7a 0 1px, #e8e8e8 1.6px 2.6px, #8e8e8e 3.4px, transparent 4px);
+
+	/* LEDs: mint for "on", Nothing red for record and live */
+	--an-led: #3ff2cf;
+	--an-led-glow: 0 0 4px 1px rgb(63 242 207 / 85%), 0 0 12px 2px rgb(63 242 207 / 40%);
+	--an-red: linear-gradient(180deg, #e4393f 0%, #c81d23 55%, #a5141a 100%);
+	--an-red-led: #ff3b41;
+
+	/* Hyperion tokens */
+	--surface-0: #c5c5c5;
+	--surface-1: #cbcbcb;
+	--surface-2: var(--an-well);
+	--surface-3: rgb(0 0 0 / 7%);
+	--surface-inset: var(--an-well);
+
+	--line: rgb(0 0 0 / 14%);
+	--line-strong: rgb(0 0 0 / 26%);
+
+	--fg: #161616;
+	--fg-muted: #474747;
+	--fg-faint: #585858;
+	--fg-inverse: #f4f4f4;
+
+	--tint: rgb(0 0 0 / 4%);
+
+	--accent: #087463;
+	--focus: #161616;
+	--danger: #c0161d;
+	--live: #d71921;
+	--success: #087463;
+	--warning: #8f5d00;
+
+	--shadow-raised: var(--an-cap-shadow);
+	--shadow-popup: 0 18px 40px -12px rgb(0 0 0 / 45%), 0 4px 10px rgb(0 0 0 / 18%);
+	--backdrop: rgb(40 40 40 / 25%);
+
+	/* Type: Geist for reading, Doto for readouts, Space Mono for labels */
+	--an-sans: Geist, "Inter", system-ui, sans-serif;
+	--an-dot: Doto, "Space Mono", monospace;
+	--an-mono: "Space Mono", ui-monospace, monospace;
+	--font-sans: var(--an-sans);
+	--default-font-family: var(--an-sans);
+	--font-mono: var(--an-mono);
+
+	--radius-control: 8px;
+	--radius-panel: 14px;
+}
+
+.dark {
+	color-scheme: dark;
+
+	--an-panel: linear-gradient(180deg, #1e1e1e 0%, #161616 100%);
+	--an-panel-raised: linear-gradient(180deg, #232323 0%, #1a1a1a 100%);
+	--an-dots: rgb(255 255 255 / 5.5%);
+
+	--an-cap: linear-gradient(180deg, #4a4a4a 0%, #2f2f2f 55%, #242424 100%);
+	--an-cap-hover: linear-gradient(180deg, #555 0%, #363636 55%, #2a2a2a 100%);
+	--an-cap-text: #ececec;
+	--an-cap-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 14%),
+		inset 0 -2px 3px rgb(0 0 0 / 40%),
+		0 0 0 1px rgb(0 0 0 / 70%),
+		0 2px 3px rgb(0 0 0 / 50%),
+		0 7px 12px -6px rgb(0 0 0 / 70%);
+	--an-cap-pressed:
+		inset 0 2px 4px rgb(0 0 0 / 60%),
+		inset 0 0 0 1px rgb(0 0 0 / 70%),
+		0 1px 0 rgb(255 255 255 / 6%);
+
+	/* In the dark the primary key inverts to white, Nothing style */
+	--an-primary: linear-gradient(180deg, #fafafa 0%, #e2e2e2 55%, #cdcdcd 100%);
+	--an-primary-text: #111;
+
+	--an-tray: #0b0b0b;
+	--an-tray-shadow:
+		inset 0 2px 4px rgb(0 0 0 / 80%),
+		inset 0 0 0 1px rgb(0 0 0 / 90%),
+		0 1px 0 rgb(255 255 255 / 6%);
+	--an-tray-text: #a8a8a8;
+	--an-key: radial-gradient(circle at 50% 42%, rgb(255 255 255 / 7%), transparent 62%),
+		linear-gradient(180deg, #3a3a3a 0%, #2a2a2a 100%);
+	--an-key-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 10%),
+		inset 0 -1px 0 rgb(0 0 0 / 40%),
+		0 1px 2px rgb(0 0 0 / 80%);
+	--an-key-text: #e6e6e6;
+
+	--an-well: #111111;
+	--an-screen: #101010;
+	--an-well-shadow:
+		inset 0 2px 5px rgb(0 0 0 / 70%),
+		inset 0 0 0 1px rgb(0 0 0 / 70%),
+		0 1px 0 rgb(255 255 255 / 6%);
+
+	--an-lcd: #070908;
+	--an-lcd-shadow:
+		inset 0 2px 4px rgb(0 0 0 / 90%),
+		inset 0 0 0 1px rgb(0 0 0 / 90%),
+		0 1px 0 rgb(255 255 255 / 6%);
+
+	--an-engrave-dark: rgb(0 0 0 / 60%);
+	--an-engrave-light: rgb(255 255 255 / 6%);
+
+	--an-screw: radial-gradient(circle, #0a0a0a 0 1px, #4a4a4a 1.6px 2.6px, #151515 3.4px, transparent 4px);
+
+	--surface-0: #1a1a1a;
+	--surface-1: #1e1e1e;
+	--surface-2: var(--an-well);
+	--surface-3: rgb(255 255 255 / 7%);
+	--surface-inset: var(--an-well);
+
+	--line: rgb(255 255 255 / 8%);
+	--line-strong: rgb(255 255 255 / 16%);
+
+	--fg: #ececec;
+	--fg-muted: #a6a6a6;
+	--fg-faint: #8c8c8c;
+	--fg-inverse: #111;
+
+	--tint: rgb(255 255 255 / 4%);
+
+	--accent: #3ff2cf;
+	--focus: #ececec;
+	--danger: #ff5a5f;
+	--live: #ff3b41;
+	--success: #3ff2cf;
+	--warning: #ffc14d;
+
+	--shadow-popup: 0 18px 40px -12px rgb(0 0 0 / 80%), 0 4px 10px rgb(0 0 0 / 50%);
+	--backdrop: rgb(0 0 0 / 50%);
+}
+
+@media (prefers-contrast: more) {
+	:root,
+	.light {
+		--fg-muted: #2b2b2b;
+		--fg-faint: #333;
+	}
+
+	.dark {
+		--fg-muted: #d0d0d0;
+		--fg-faint: #c4c4c4;
+	}
+}

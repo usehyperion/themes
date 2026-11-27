@@ -1,0 +1,491 @@
+/* ------------------------------------------------------------------------ */
+/* Window shell: title bar, sidebar, splits, and chat                       */
+/* ------------------------------------------------------------------------ */
+
+.app-window,
+main {
+	background: transparent;
+}
+
+.sidebar + main {
+	border-left: 0;
+}
+
+/* A seven-hole speaker grille, used as decoration */
+:root {
+	--an-grille-dot: rgb(0 0 0 / 55%);
+	--an-grille:
+		radial-gradient(circle at 12px 12px, var(--an-grille-dot) 0 1.8px, transparent 2.3px),
+		radial-gradient(circle at 19px 12px, var(--an-grille-dot) 0 1.8px, transparent 2.3px),
+		radial-gradient(circle at 5px 12px, var(--an-grille-dot) 0 1.8px, transparent 2.3px),
+		radial-gradient(circle at 15.5px 18px, var(--an-grille-dot) 0 1.8px, transparent 2.3px),
+		radial-gradient(circle at 8.5px 18px, var(--an-grille-dot) 0 1.8px, transparent 2.3px),
+		radial-gradient(circle at 15.5px 6px, var(--an-grille-dot) 0 1.8px, transparent 2.3px),
+		radial-gradient(circle at 8.5px 6px, var(--an-grille-dot) 0 1.8px, transparent 2.3px);
+}
+
+.dark {
+	--an-grille-dot: rgb(0 0 0 / 85%);
+}
+
+/* Title bar: the top edge of the panel */
+.title-bar {
+	border: 0;
+	background: transparent;
+	box-shadow:
+		inset 0 -1px 0 var(--an-engrave-dark),
+		0 1px 0 var(--an-engrave-light);
+
+	/* Power LED, wordmark, and grille */
+	& .title-bar-brand {
+		gap: 10px;
+
+		&::before {
+			content: "";
+			width: 6px;
+			height: 6px;
+			border-radius: 999px;
+			background: var(--an-led);
+			box-shadow: var(--an-led-glow);
+		}
+
+		&::after {
+			content: "HYPERION";
+			padding-right: 34px;
+			/* Longhands, so position and size apply to all seven grille layers */
+			background-image: var(--an-grille);
+			background-position: right center;
+			background-size: 24px 24px;
+			background-repeat: no-repeat;
+			color: var(--fg);
+			font-family: var(--an-dot);
+			font-size: 20px;
+			font-weight: 800;
+			letter-spacing: 0.06em;
+			line-height: 24px;
+			white-space: nowrap;
+			pointer-events: none;
+		}
+	}
+
+	& [data-variant="ghost"]:is([data-size="icon"], [data-size="icon-sm"]) {
+		width: 28px;
+		height: 28px;
+		padding: 0;
+	}
+
+	& .update-button {
+		color: var(--warning);
+	}
+}
+
+/* Search is a little LCD. */
+.channel-search {
+	height: 30px;
+	justify-content: flex-start;
+	padding-inline: 12px;
+	border-radius: 8px;
+	background: var(--an-lcd);
+	color: var(--an-lcd-text);
+	box-shadow: var(--an-lcd-shadow);
+	font-family: var(--an-dot);
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+
+	&:hover {
+		background: var(--an-lcd);
+		color: #fff;
+	}
+
+	&:active {
+		scale: none;
+	}
+}
+
+/* Window controls (Windows only): three small knobs, the last one red */
+.window-controls {
+	align-items: center;
+	gap: 8px;
+	padding-right: 10px;
+}
+
+.title-bar [data-control] {
+	width: 26px;
+	height: 26px;
+	border-radius: 999px;
+	background: var(--an-cap);
+	color: var(--an-cap-text);
+	box-shadow: var(--an-cap-shadow);
+
+	&:hover {
+		background: var(--an-cap-hover);
+		color: var(--an-cap-text);
+	}
+
+	&:active {
+		translate: 0 1px;
+		box-shadow: var(--an-cap-pressed);
+	}
+}
+
+.title-bar [data-control="close"],
+.title-bar [data-control="close"]:hover {
+	background: var(--an-red);
+	color: #fff;
+}
+
+/* Sidebar: a dark tray of channel keys */
+.sidebar {
+	position: relative;
+	isolation: isolate;
+
+	&[data-collapsed="false"] {
+		width: 64px;
+	}
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 8px 4px 10px 10px;
+		z-index: -1;
+		border-radius: 14px;
+		background: var(--an-tray);
+		box-shadow: var(--an-tray-shadow);
+		pointer-events: none;
+	}
+
+	& nav {
+		padding-block: 14px;
+	}
+
+	& [data-slot="separator"] {
+		width: auto;
+		margin: 6px 18px 6px 22px;
+		background: rgb(255 255 255 / 10%);
+		box-shadow: none;
+	}
+}
+
+.channel-list-item {
+	/*
+	 * A fixed 40px key centred on the tray (x 10 to 60). Without the width, the
+	 * item stretches to fill the sidebar and overhangs the tray's right edge.
+	 */
+	width: 40px;
+	margin: 4px 0 4px 15px;
+	padding: 4px;
+	border-radius: 9px;
+	background: var(--an-key);
+	box-shadow: var(--an-key-shadow);
+
+	&:hover {
+		background: var(--an-key);
+		filter: brightness(1.06);
+	}
+
+	&:active {
+		translate: 0 1px;
+		box-shadow: inset 0 2px 3px rgb(0 0 0 / 45%);
+	}
+
+	/* Live channels light an LED in the key's corner. */
+	&[data-live="true"]::after {
+		content: "";
+		position: absolute;
+		top: 3px;
+		right: 3px;
+		width: 5px;
+		height: 5px;
+		border-radius: 999px;
+		background: var(--an-led);
+		box-shadow: var(--an-led-glow);
+	}
+}
+
+[data-slot="avatar"] {
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 30%);
+}
+
+/* Splits: each one is a plate screwed onto the panel */
+.split {
+	isolation: isolate;
+	padding: 6px 10px 10px 6px;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 6px 10px 10px 6px;
+		z-index: -1;
+		border-radius: 16px;
+		background:
+			var(--an-screw) left 7px top 7px / 12px 12px no-repeat,
+			var(--an-screw) right 7px top 7px / 12px 12px no-repeat,
+			var(--an-screw) left 7px bottom 7px / 12px 12px no-repeat,
+			var(--an-screw) right 7px bottom 7px / 12px 12px no-repeat,
+			var(--an-panel-raised);
+		box-shadow:
+			inset 0 1px 0 var(--an-engrave-light),
+			0 0 0 1px var(--an-engrave-dark),
+			0 12px 24px -14px rgb(0 0 0 / 45%);
+		pointer-events: none;
+	}
+}
+
+.split-resizer {
+	background: transparent;
+
+	&:hover {
+		background: rgb(63 242 207 / 60%);
+		box-shadow: var(--an-led-glow);
+	}
+}
+
+/* Tabs: a transport bar of keys in a dark tray, clear of the screws */
+.tab-bar {
+	height: 42px;
+	margin: 12px 24px 0;
+	padding: 4px;
+	gap: 4px;
+	border: 0;
+	border-radius: 11px;
+	background: var(--an-tray);
+	box-shadow: var(--an-tray-shadow);
+}
+
+.tab-bar [role="tablist"] {
+	gap: 4px;
+}
+
+.tab {
+	gap: 6px;
+	padding-inline: 10px 6px;
+	border: 0;
+	border-radius: 7px;
+	background: var(--an-key);
+	color: var(--an-key-text);
+	box-shadow: var(--an-key-shadow);
+
+	&:hover {
+		background: var(--an-key);
+		color: var(--an-key-text);
+		filter: brightness(1.06);
+	}
+
+	& .tab-close {
+		border-radius: 999px;
+
+		&:hover {
+			background: rgb(0 0 0 / 15%);
+		}
+	}
+}
+
+/* The selected key is pressed in, with its LED lit. */
+.tab[aria-selected="true"] {
+	filter: brightness(0.95);
+	box-shadow:
+		inset 0 2px 4px rgb(0 0 0 / 40%),
+		inset 0 0 0 1px rgb(0 0 0 / 25%);
+
+	&::before {
+		content: "";
+		flex-shrink: 0;
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: var(--an-led);
+		box-shadow: var(--an-led-glow);
+	}
+}
+
+.tab[data-drop-target] {
+	box-shadow:
+		inset 3px 0 0 var(--an-led),
+		var(--an-key-shadow);
+}
+
+.tab-bar-actions {
+	color: var(--an-tray-text);
+}
+
+.split-content {
+	background: transparent;
+}
+
+/* Stream header: a label row with LCD readouts */
+.stream-header {
+	height: 36px;
+	margin: 8px 24px 0;
+	padding: 0;
+	gap: 6px;
+	border: 0;
+	background: transparent;
+}
+
+.stream-title {
+	font-weight: 500;
+
+	&:hover,
+	&[aria-expanded="true"] {
+		background: var(--tint);
+	}
+}
+
+.stream-uptime,
+.viewer-count {
+	height: 28px;
+	padding-inline: 10px;
+	border-radius: 6px;
+	background: var(--an-lcd);
+	color: var(--an-lcd-text);
+	box-shadow: var(--an-lcd-shadow);
+	font-family: var(--an-dot);
+	font-size: 16px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+
+	&:hover {
+		background: var(--an-lcd);
+		color: #fff;
+	}
+
+	& svg {
+		color: var(--an-led);
+	}
+}
+
+/* Chat: a recessed screen */
+.channel {
+	background: transparent;
+}
+
+.chat-container {
+	margin: 8px 24px 0;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--an-screen);
+	box-shadow: var(--an-well-shadow);
+}
+
+.message-body:hover {
+	background: var(--tint);
+}
+
+.timestamp {
+	color: var(--fg-faint);
+	font-family: var(--an-mono);
+	font-size: 11px;
+}
+
+.chat-separator {
+	color: var(--fg-faint);
+
+	&::before,
+	&::after {
+		background: var(--an-engrave-dark);
+		box-shadow: 0 1px 0 var(--an-engrave-light);
+	}
+
+	& span {
+		font-family: var(--an-mono);
+		font-size: 10px;
+		letter-spacing: 0.12em;
+	}
+
+	&.new-separator {
+		color: var(--accent);
+	}
+
+	&.live-separator {
+		color: var(--live);
+	}
+}
+
+/* Floating message toolbar: a small plate of knobs */
+.quick-actions {
+	gap: 4px;
+	padding: 4px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--an-panel-raised);
+	box-shadow:
+		inset 0 1px 0 var(--an-engrave-light),
+		0 0 0 1px var(--an-engrave-dark),
+		0 6px 14px -6px rgb(0 0 0 / 45%);
+}
+
+.chat-input-container {
+	padding: 10px 24px 14px;
+}
+
+.chat-input {
+	height: 44px;
+	border-radius: 12px;
+
+	& input {
+		padding-inline: 14px;
+	}
+}
+
+.chat-input-footer {
+	padding-inline: 4px;
+	font-family: var(--an-mono);
+	font-size: 10px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.character-counter {
+	font-family: var(--an-dot);
+	font-size: 15px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+}
+
+/* Empty states: a grille, a big knob, and a dot-matrix title */
+.home-empty,
+.split-empty {
+	border: 0;
+	background: transparent;
+
+	& [data-slot="empty-header"]::before {
+		content: "";
+		width: 24px;
+		height: 24px;
+		margin-bottom: 12px;
+		background: var(--an-grille);
+	}
+
+	& [data-slot="empty-title"] {
+		font-family: var(--an-dot);
+		font-size: 24px;
+		font-weight: 800;
+		letter-spacing: 0.04em;
+		line-height: 30px;
+		text-transform: uppercase;
+	}
+
+	& [data-slot="empty-description"] {
+		font-family: var(--an-mono);
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		line-height: 17px;
+	}
+}
+
+[data-slot="empty-icon"] {
+	width: 56px;
+	height: 56px;
+	margin-bottom: 8px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--an-cap);
+	color: var(--an-cap-text);
+	box-shadow: var(--an-cap-shadow);
+
+	& svg {
+		width: 22px;
+		height: 22px;
+	}
+}

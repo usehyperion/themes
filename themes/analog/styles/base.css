@@ -1,0 +1,107 @@
+/* ------------------------------------------------------------------------ */
+/* Base, focus, scrollbars, and engraved rules                              */
+/* ------------------------------------------------------------------------ */
+
+html,
+body {
+	font-family: var(--an-sans);
+}
+
+/*
+ * Hyperion picks readable username colours by parsing the body's computed
+ * background colour as oklch. Chat is read on the screen well, so the colour
+ * matches it; the panel and its dot grid are painted over it as images.
+ */
+body {
+	background-color: oklch(0.92 0.003 100);
+	background-image: radial-gradient(var(--an-dots) 1px, transparent 1.3px), var(--an-panel);
+	background-size:
+		14px 14px,
+		100% 100%;
+	color: var(--fg);
+}
+
+.dark body {
+	background-color: oklch(0.18 0 0);
+}
+
+::selection {
+	background: rgb(63 242 207 / 45%);
+}
+
+a[href^="http"]:not([data-bare]) {
+	color: var(--accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 2px;
+}
+
+code {
+	border-radius: 4px;
+	background: var(--an-well);
+	box-shadow: var(--an-well-shadow);
+	font-family: var(--an-mono);
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="tab"]:focus-visible,
+[role="button"]:focus-visible,
+[role="radio"]:focus-visible,
+[role="checkbox"]:focus-visible,
+[role="switch"]:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+/* Small uppercase mono labels, Nothing style */
+.section-label {
+	font-family: var(--an-mono);
+	font-weight: 400;
+	letter-spacing: 0.08em;
+}
+
+/* Scrollbars: a cap riding in a recessed groove */
+::-webkit-scrollbar {
+	width: 14px;
+	height: 14px;
+}
+
+::-webkit-scrollbar-track {
+	margin: 4px;
+	border: 4px solid transparent;
+	border-radius: 999px;
+	background: var(--an-engrave-dark) padding-box;
+}
+
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: var(--an-cap) padding-box;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 20%);
+}
+
+.reverse-scroll[data-scrollbar="false"] ::-webkit-scrollbar,
+.tab-bar [role="tablist"]::-webkit-scrollbar {
+	display: none;
+}
+
+[data-slot="scroll-area-thumb"] {
+	background: var(--an-cap);
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 25%);
+}
+
+/* Engraved rules: a dark groove with a highlight below it */
+[data-slot="separator"][data-orientation="horizontal"],
+[data-slot="separator"]:not([data-orientation]) {
+	background: var(--an-engrave-dark);
+	box-shadow: 0 1px 0 var(--an-engrave-light);
+}
+
+[data-slot="separator"][data-orientation="vertical"] {
+	background: var(--an-engrave-dark);
+	box-shadow: 1px 0 0 var(--an-engrave-light);
+}

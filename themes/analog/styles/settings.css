@@ -1,0 +1,98 @@
+/* ------------------------------------------------------------------------ */
+/* Settings                                                                 */
+/* ------------------------------------------------------------------------ */
+
+/* Full-window, so it is the bare panel rather than a screwed-down plate. */
+[data-slot="dialog-content"]:has(#settings-tabs) {
+	border-radius: 0;
+	background: radial-gradient(var(--an-dots) 1px, transparent 1.3px) 0 0 / 14px 14px, var(--an-panel);
+	box-shadow: none;
+}
+
+/* Category list: keys that press in, with an LED on the selected one */
+[data-slot="tabs-list"][data-variant="nav"] [data-slot="tabs-tab"] {
+	position: relative;
+	height: 34px;
+	padding-inline: 22px 10px;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	font-family: var(--an-mono);
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+
+	&:hover:not([data-selected]) {
+		background: var(--tint);
+	}
+
+	&[data-selected] {
+		background: var(--an-well);
+		color: var(--fg);
+		box-shadow: var(--an-well-shadow);
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 9px;
+			width: 5px;
+			height: 5px;
+			border-radius: 999px;
+			background: var(--an-led);
+			box-shadow: var(--an-led-glow);
+			translate: 0 -50%;
+		}
+	}
+}
+
+/* The content pane is a screwed-down plate. */
+.settings-content {
+	margin: 10px;
+	border: 0;
+	border-radius: 18px;
+	background:
+		var(--an-screw) left 9px top 9px / 12px 12px no-repeat,
+		var(--an-screw) right 9px top 9px / 12px 12px no-repeat,
+		var(--an-screw) left 9px bottom 9px / 12px 12px no-repeat,
+		var(--an-screw) right 9px bottom 9px / 12px 12px no-repeat,
+		var(--an-panel-raised);
+	box-shadow:
+		inset 0 1px 0 var(--an-engrave-light),
+		0 0 0 1px var(--an-engrave-dark),
+		0 12px 24px -14px rgb(0 0 0 / 45%);
+}
+
+.settings-category-title {
+	font-family: var(--an-dot);
+	font-size: 30px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	line-height: 36px;
+	text-transform: uppercase;
+}
+
+/* Category icons sit on a round knob. */
+.settings-category-icon {
+	border-radius: 999px;
+	background: var(--an-cap);
+	color: var(--an-cap-text);
+	box-shadow: var(--an-cap-shadow);
+}
+
+.settings-fields > :not(:last-child) {
+	border-color: var(--an-engrave-dark);
+	box-shadow: 0 1px 0 var(--an-engrave-light);
+}
+
+.settings-result-count {
+	border-radius: 4px;
+	background: var(--an-lcd);
+	color: var(--an-lcd-text);
+	font-family: var(--an-dot);
+	font-weight: 800;
+}
+
+[data-slot="field-description"] {
+	color: var(--fg-muted);
+}

@@ -1,0 +1,25 @@
+/* Doto: an open-source dot-matrix face, for readouts and headings */
+@font-face {
+	font-family: "Doto";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("../fonts/doto.woff2") format("woff2");
+}
+
+/* Space Mono: small uppercase labels */
+@font-face {
+	font-family: "Space Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/space-mono.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Space Mono";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/space-mono-bold.woff2") format("woff2");
+}

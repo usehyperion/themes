@@ -1,0 +1,114 @@
+/* ------------------------------------------------------------------------ */
+/* Dialogs, popovers, menus, and tooltips                                   */
+/* ------------------------------------------------------------------------ */
+
+[data-slot="dialog-backdrop"],
+[data-slot="drawer-backdrop"] {
+	background: var(--backdrop);
+}
+
+/* Popovers and menus are raised plates. */
+[data-slot="dialog-content"],
+[data-slot="drawer-content"],
+.popup-surface,
+[data-slot="popover-content"] {
+	border: 0;
+	border-radius: 16px;
+	background: var(--an-panel-raised);
+	color: var(--fg);
+	box-shadow:
+		inset 0 1px 0 var(--an-engrave-light),
+		0 0 0 1px var(--an-engrave-dark),
+		var(--shadow-popup);
+}
+
+/* Dialogs are big enough to be screwed down. */
+[data-slot="dialog-content"] {
+	background:
+		var(--an-screw) left 8px top 8px / 12px 12px no-repeat,
+		var(--an-screw) right 8px top 8px / 12px 12px no-repeat,
+		var(--an-screw) left 8px bottom 8px / 12px 12px no-repeat,
+		var(--an-screw) right 8px bottom 8px / 12px 12px no-repeat,
+		var(--an-panel-raised);
+}
+
+[data-slot="dialog-header"] {
+	padding-inline: 28px;
+	border-color: var(--an-engrave-dark);
+	box-shadow: 0 1px 0 var(--an-engrave-light);
+}
+
+[data-slot="dialog-title"] {
+	font-family: var(--an-dot);
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	line-height: 28px;
+	text-transform: uppercase;
+}
+
+[data-slot="dialog-description"] {
+	font-family: var(--an-mono);
+	font-size: 11px;
+	letter-spacing: 0.04em;
+}
+
+[data-slot="dialog-footer"] {
+	padding-inline: 28px;
+	border-color: var(--an-engrave-dark);
+	box-shadow: inset 0 1px 0 var(--an-engrave-light);
+}
+
+/* List items press in when highlighted and light an LED when selected. */
+[data-slot="select-item"],
+.suggestion {
+	position: relative;
+	border-radius: 7px;
+
+	&[data-highlighted] {
+		background: var(--an-well);
+		box-shadow: var(--an-well-shadow);
+	}
+}
+
+[data-slot="select-item"]:is([data-selected], [aria-selected="true"]),
+.suggestion[data-selected] {
+	background: var(--an-well);
+	box-shadow: var(--an-well-shadow);
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 4px;
+		width: 4px;
+		height: 4px;
+		border-radius: 999px;
+		background: var(--an-led);
+		box-shadow: var(--an-led-glow);
+		translate: 0 -50%;
+	}
+}
+
+/* Tooltips are LCD readouts. */
+[data-slot="tooltip-content"] {
+	padding: 4px 8px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--an-lcd);
+	color: var(--an-lcd-text);
+	font-family: var(--an-mono);
+	font-size: 11px;
+	letter-spacing: 0.02em;
+	box-shadow:
+		0 0 0 1px rgb(0 0 0 / 60%),
+		0 6px 14px -4px rgb(0 0 0 / 45%);
+}
+
+.stream-tooltip-channel {
+	color: var(--accent);
+}
+
+[data-slot="tooltip-content"] .stream-tooltip-channel {
+	color: var(--an-led);
+}

@@ -1,0 +1,141 @@
+/* ------------------------------------------------------------------------ */
+/* Buttons: physical caps that press down                                   */
+/* ------------------------------------------------------------------------ */
+
+/* Light caps: secondary, outline, steppers, and jump-to-latest */
+[data-variant="secondary"],
+[data-variant="outline"],
+.jump-button,
+[data-slot="number-input-decrement"],
+[data-slot="number-input-increment"] {
+	border: 0;
+	background: var(--an-cap);
+	color: var(--an-cap-text);
+	box-shadow: var(--an-cap-shadow);
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		border: 0;
+		background: var(--an-cap-hover);
+		color: var(--an-cap-text);
+	}
+}
+
+/* The primary key: dark on aluminum, white in dark mode */
+[data-variant="default"] {
+	border: 0;
+	background: var(--an-primary);
+	color: var(--an-primary-text);
+	box-shadow: var(--an-cap-shadow);
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: var(--an-primary);
+		color: var(--an-primary-text);
+		filter: brightness(1.08);
+	}
+}
+
+/* Destructive is the red record key. */
+[data-variant="destructive"] {
+	border: 0;
+	background: var(--an-red);
+	color: #fff;
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 35%),
+		inset 0 -2px 3px rgb(0 0 0 / 22%),
+		0 0 0 1px rgb(90 0 0 / 50%),
+		0 2px 3px rgb(0 0 0 / 25%),
+		0 7px 12px -6px rgb(120 0 0 / 45%);
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		border: 0;
+		background: var(--an-red);
+		color: #fff;
+		filter: brightness(1.08);
+	}
+}
+
+/* Every cap presses down a pixel and loses its drop shadow. */
+:is(
+		[data-variant="default"],
+		[data-variant="secondary"],
+		[data-variant="outline"],
+		[data-variant="destructive"],
+		.jump-button,
+		[data-slot="number-input-decrement"],
+		[data-slot="number-input-increment"]
+	):active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+	translate: 0 1px;
+	box-shadow: var(--an-cap-pressed);
+}
+
+/* Text keys get Nothing's small uppercase mono labels. */
+:is(
+		[data-variant="default"],
+		[data-variant="secondary"],
+		[data-variant="outline"],
+		[data-variant="destructive"]
+	):is([data-size="default"], [data-size="sm"], [data-size="lg"]),
+.jump-button {
+	font-family: var(--an-mono);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+:is(
+		[data-variant="default"],
+		[data-variant="secondary"],
+		[data-variant="outline"],
+		[data-variant="destructive"]
+	):is([data-size="default"], [data-size="lg"]) {
+	min-width: 80px;
+	padding-inline: 14px;
+}
+
+/* Ghost icon buttons are small round knobs. */
+[data-variant="ghost"]:is([data-size="icon"], [data-size="icon-sm"], [data-size="icon-lg"]) {
+	border-radius: 999px;
+	background: var(--an-cap);
+	color: var(--an-cap-text);
+	box-shadow: var(--an-cap-shadow);
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: var(--an-cap-hover);
+		color: var(--an-cap-text);
+	}
+
+	&:active:not(:disabled, [data-disabled], [aria-disabled="true"]),
+	&[aria-expanded="true"],
+	&[data-open] {
+		translate: 0 1px;
+		background: var(--an-cap);
+		box-shadow: var(--an-cap-pressed);
+	}
+}
+
+/* Ghost text buttons are flat until hovered, then become a pressed-in key. */
+[data-variant="ghost"]:not([data-size="icon"], [data-size="icon-sm"], [data-size="icon-lg"]) {
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: var(--tint);
+		color: var(--fg);
+	}
+
+	&:active:not(:disabled, [data-disabled], [aria-disabled="true"]),
+	&[aria-expanded="true"],
+	&[data-open] {
+		background: var(--tint);
+		color: var(--fg);
+		box-shadow: var(--an-cap-pressed);
+	}
+}
+
+[data-variant="inline"] {
+	color: var(--accent);
+}
+
+.jump-button {
+	border-radius: 999px;
+	padding-inline: 12px;
+	backdrop-filter: none;
+}

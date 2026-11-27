@@ -1,0 +1,79 @@
+/* ------------------------------------------------------------------------ */
+/* Join dialog, emote picker, live notices, pins, whispers                  */
+/* ------------------------------------------------------------------------ */
+
+.join-search {
+	margin: 12px 16px 6px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--an-well);
+	box-shadow: var(--an-well-shadow);
+
+	&:focus-within {
+		box-shadow:
+			var(--an-well-shadow),
+			0 0 0 2px var(--an-led),
+			0 0 10px rgb(63 242 207 / 45%);
+	}
+}
+
+.join-filters,
+.emote-picker-header {
+	border-color: var(--an-engrave-dark);
+}
+
+/* The notice pager is an LCD strip. */
+.live-notices-nav {
+	border: 0;
+	background: var(--an-lcd);
+	color: var(--an-lcd-text);
+	font-family: var(--an-mono);
+	letter-spacing: 0.04em;
+
+	& button {
+		color: var(--an-lcd-text);
+	}
+}
+
+/* Pin countdown as a lit LED strip */
+.pin-timer {
+	background: var(--an-tray);
+}
+
+.pin-timer-progress {
+	background: var(--an-led);
+	box-shadow: var(--an-led-glow);
+}
+
+/* Whispers sit on the panel, so the list and thread are recessed screens. */
+.whisper-list,
+.whisper-thread {
+	overflow: hidden;
+	border: 0;
+	border-radius: 14px;
+	background: var(--an-screen);
+	box-shadow: var(--an-well-shadow);
+}
+
+.whisper-list-item:hover,
+.whisper-list-item:focus-visible {
+	background: var(--tint);
+}
+
+/* Unread threads light an LED. */
+.whisper-list-item[data-unread] {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 6px;
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: var(--an-led);
+		box-shadow: var(--an-led-glow);
+		translate: 0 -50%;
+	}
+}
