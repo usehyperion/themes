@@ -1,0 +1,321 @@
+/* ------------------------------------------------------------------------ */
+/* Window shell: title bar, sidebar, splits, and chat                       */
+/* The title bar, sidebar, and tab strips sit on Mica; content sits on a    */
+/* lighter layer with rounded corners, like a WinUI NavigationView.         */
+/* ------------------------------------------------------------------------ */
+
+.app-window,
+main {
+	background: transparent;
+}
+
+.sidebar + main {
+	border-left: 0;
+}
+
+/* Title bar */
+.title-bar {
+	border: 0;
+	background: transparent;
+
+	& .title-bar-brand {
+		gap: 12px;
+
+		&::after {
+			content: "Hyperion";
+			color: var(--fl-text);
+			font-size: 12px;
+			white-space: nowrap;
+			pointer-events: none;
+		}
+	}
+}
+
+/* Search uses the AutoSuggestBox look. */
+.channel-search {
+	height: 32px;
+	justify-content: flex-start;
+	padding-inline: 12px;
+	border-radius: 4px;
+	background: var(--fl-control);
+	color: var(--fl-text-2);
+	box-shadow: var(--fl-input-elevation);
+	font-size: 14px;
+
+	&:hover {
+		background: var(--fl-control-hover);
+	}
+
+	&:active {
+		scale: none;
+		background: var(--fl-control-active);
+		box-shadow:
+			inset 0 0 0 1px var(--fl-card-stroke),
+			inset 0 -2px 0 var(--fl-accent);
+	}
+}
+
+/* Window controls (Windows only): Windows 11 caption buttons */
+.title-bar [data-control] {
+	width: 46px;
+
+	&:hover {
+		background: var(--fl-subtle-hover);
+	}
+
+	&:active {
+		background: var(--fl-subtle-pressed);
+	}
+}
+
+.title-bar [data-control="close"]:hover {
+	background: #c42b1c;
+	color: #fff;
+}
+
+/* Sidebar: NavigationView items on Mica */
+.sidebar {
+	background: transparent;
+}
+
+.channel-list-item {
+	margin: 2px 4px;
+	padding: 4px;
+	border-radius: 4px;
+
+	&:hover {
+		background: var(--fl-subtle-hover);
+	}
+
+	&:active {
+		background: var(--fl-subtle-pressed);
+	}
+}
+
+.sidebar [data-slot="separator"] {
+	width: auto;
+	margin: 4px 8px;
+}
+
+[data-slot="avatar"] {
+	box-shadow: none;
+}
+
+/* Splits: a TabView strip on Mica above a rounded content layer */
+.split {
+	padding: 0 4px 4px;
+}
+
+.split-resizer {
+	background: transparent;
+
+	&:hover {
+		background: var(--fl-accent);
+	}
+}
+
+/* The strip's bottom line is the layer's top edge; the selected tab covers it. */
+.tab-bar {
+	height: 36px;
+	padding-top: 4px;
+	border: 0;
+	background: transparent;
+	box-shadow: inset 0 -1px 0 var(--fl-card-stroke);
+}
+
+.tab-bar [role="tablist"] {
+	gap: 1px;
+}
+
+.tab {
+	position: relative;
+	padding-inline: 10px 6px;
+	border: 0;
+	border-radius: 8px 8px 0 0;
+	color: var(--fl-text-2);
+
+	&:hover {
+		background: var(--fl-subtle-hover);
+		color: var(--fl-text);
+	}
+
+	& .tab-avatar {
+		width: 16px;
+		height: 16px;
+	}
+
+	& .tab-close {
+		border-radius: 4px;
+
+		&:hover {
+			background: var(--fl-subtle-hover);
+		}
+	}
+}
+
+.tab[aria-selected="true"] {
+	z-index: 1;
+	background: var(--fl-layer);
+	color: var(--fl-text);
+	box-shadow:
+		inset 1px 0 0 var(--fl-card-stroke),
+		inset -1px 0 0 var(--fl-card-stroke),
+		inset 0 1px 0 var(--fl-card-stroke);
+}
+
+.tab[data-drop-target] {
+	box-shadow: inset 2px 0 0 var(--fl-accent);
+}
+
+.split-content {
+	border-radius: 0 0 8px 8px;
+	background: var(--fl-layer);
+	box-shadow:
+		inset 1px 0 0 var(--fl-card-stroke),
+		inset -1px 0 0 var(--fl-card-stroke),
+		inset 0 -1px 0 var(--fl-card-stroke);
+	overflow: hidden;
+}
+
+/* Empty splits show Mica, like an empty TabView, so the strip's edge goes too. */
+.split-content:has(.split-empty),
+.split:has(.split-empty) .tab-bar {
+	background: transparent;
+	box-shadow: none;
+}
+
+/* Empty states */
+.home-empty,
+.split-empty {
+	border: 0;
+	background: transparent;
+
+	& [data-slot="empty-title"] {
+		font-family: var(--fl-font-display);
+		font-size: 20px;
+		line-height: 28px;
+		font-weight: 600;
+	}
+
+	& [data-slot="empty-description"] {
+		font-size: 14px;
+		line-height: 20px;
+		color: var(--fl-text-2);
+	}
+}
+
+[data-slot="empty-icon"] {
+	width: 48px;
+	height: 48px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--fl-card);
+	color: var(--fl-accent);
+	box-shadow: inset 0 0 0 1px var(--fl-card-stroke), var(--fl-shadow-card);
+
+	& svg {
+		width: 24px;
+		height: 24px;
+	}
+}
+
+/* Stream header: a CommandBar row */
+.stream-header {
+	height: 40px;
+	gap: 4px;
+	padding-inline: 8px;
+	border-color: var(--fl-divider);
+	background: transparent;
+}
+
+.stream-title {
+	height: 32px;
+	padding-inline: 8px;
+	border-radius: 4px;
+
+	&:hover,
+	&[aria-expanded="true"] {
+		background: var(--fl-subtle-hover);
+	}
+}
+
+.stream-uptime,
+.viewer-count {
+	height: 32px;
+	padding-inline: 8px;
+	border-radius: 4px;
+	color: var(--fl-text-2);
+}
+
+/* Chat */
+.channel,
+.chat-container {
+	background: transparent;
+}
+
+.message-body:hover {
+	background: var(--fl-subtle-pressed);
+}
+
+.timestamp {
+	color: var(--fl-text-3);
+}
+
+.chat-separator {
+	color: var(--fl-text-3);
+
+	&::before,
+	&::after {
+		background: var(--fl-divider);
+	}
+
+	&.new-separator {
+		color: var(--fl-accent-text);
+
+		&::before,
+		&::after {
+			background: var(--fl-accent);
+		}
+	}
+
+	&.live-separator {
+		color: var(--live);
+
+		&::before,
+		&::after {
+			background: var(--live);
+		}
+	}
+}
+
+/* Floating message toolbar: a small acrylic CommandBarFlyout */
+.quick-actions {
+	padding: 2px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--fl-acrylic);
+	backdrop-filter: blur(30px) saturate(150%);
+	box-shadow:
+		inset 0 0 0 1px var(--fl-card-stroke),
+		var(--fl-shadow-flyout);
+}
+
+.jump-button {
+	border-radius: 999px;
+	backdrop-filter: blur(30px) saturate(150%);
+	box-shadow: var(--fl-elevation), var(--fl-shadow-flyout);
+}
+
+.chat-input-container {
+	padding: 8px 12px 10px;
+}
+
+.chat-input {
+	height: 44px;
+	border-radius: 8px;
+}
+
+.chat-input-footer {
+	padding-inline: 4px;
+	color: var(--fl-text-3);
+}

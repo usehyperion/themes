@@ -1,0 +1,64 @@
+/* ------------------------------------------------------------------------ */
+/* Join dialog, emote picker, live notices, pins, whispers                  */
+/* ------------------------------------------------------------------------ */
+
+.join-search {
+	margin: 12px 12px 4px;
+	border: 0;
+	border-radius: 4px;
+	background: var(--fl-control);
+	box-shadow: var(--fl-input-elevation);
+
+	&:focus-within {
+		background: var(--fl-control-active);
+		box-shadow:
+			inset 0 0 0 1px var(--fl-card-stroke),
+			inset 0 -2px 0 var(--fl-accent);
+	}
+}
+
+.join-filters,
+.emote-picker-header,
+.live-notices-nav {
+	border-color: var(--fl-divider);
+}
+
+.pin-timer {
+	background: var(--fl-divider);
+}
+
+.pin-timer-progress {
+	background: var(--fl-accent);
+}
+
+/* Whispers sit on Mica, so the list and thread are layers. */
+.whisper-list,
+.whisper-thread {
+	overflow: hidden;
+	border: 0;
+	border-radius: 8px;
+	background: var(--fl-layer);
+	box-shadow: inset 0 0 0 1px var(--fl-card-stroke);
+}
+
+.whisper-list-item:hover,
+.whisper-list-item:focus-visible {
+	background: var(--fl-subtle-hover);
+}
+
+/* Unread threads get the accent pill. */
+.whisper-list-item[data-unread] {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 0;
+		width: 3px;
+		height: 16px;
+		border-radius: 2px;
+		background: var(--fl-accent);
+		translate: 0 -50%;
+	}
+}

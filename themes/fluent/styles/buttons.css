@@ -1,0 +1,117 @@
+/* ------------------------------------------------------------------------ */
+/* Buttons                                                                  */
+/* ------------------------------------------------------------------------ */
+
+/* Accent button */
+[data-variant="default"] {
+	border: 0;
+	background: var(--fl-accent);
+	color: var(--fl-on-accent);
+	font-weight: 400;
+	box-shadow: var(--fl-accent-elevation);
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: var(--fl-accent-hover);
+	}
+
+	&:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: var(--fl-accent-pressed);
+		color: color-mix(in srgb, var(--fl-on-accent) 70%, transparent);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%);
+	}
+}
+
+/* Standard button: secondary, outline, steppers, and jump-to-latest */
+[data-variant="secondary"],
+[data-variant="outline"],
+.jump-button,
+[data-slot="number-input-decrement"],
+[data-slot="number-input-increment"] {
+	border: 0;
+	background: var(--fl-control);
+	color: var(--fl-text);
+	font-weight: 400;
+	box-shadow: var(--fl-elevation);
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		border: 0;
+		background: var(--fl-control-hover);
+		color: var(--fl-text);
+	}
+
+	&:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: var(--fl-control-pressed);
+		color: var(--fl-text-2);
+		box-shadow: inset 0 0 0 1px var(--fl-card-stroke);
+	}
+}
+
+/* Fluent has no red button, so destructive is an accent button in the critical colour. */
+[data-variant="destructive"] {
+	border: 0;
+	background: var(--danger);
+	color: var(--fl-on-accent);
+	box-shadow: var(--fl-accent-elevation);
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		border: 0;
+		background: color-mix(in srgb, var(--danger) 90%, transparent);
+		color: var(--fl-on-accent);
+	}
+
+	&:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: color-mix(in srgb, var(--danger) 80%, transparent);
+	}
+}
+
+/* Text buttons follow the 120px-ish proportions of WinUI dialogs, but smaller. */
+:is(
+		[data-variant="default"],
+		[data-variant="secondary"],
+		[data-variant="outline"],
+		[data-variant="destructive"]
+	):is([data-size="default"], [data-size="lg"]) {
+	min-width: 80px;
+	padding-inline: 12px;
+}
+
+/* Subtle buttons: clear until hovered */
+[data-variant="ghost"] {
+	background: transparent;
+	color: var(--fl-text);
+
+	&:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+		background: var(--fl-subtle-hover);
+		color: var(--fl-text);
+	}
+
+	&:active:not(:disabled, [data-disabled], [aria-disabled="true"]),
+	&[aria-expanded="true"],
+	&[data-open] {
+		background: var(--fl-subtle-pressed);
+		color: var(--fl-text-2);
+	}
+}
+
+/* Hyperlink buttons */
+[data-variant="inline"] {
+	color: var(--fl-accent-text);
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+/* Disabled controls use the disabled text colour rather than fading out. */
+button:disabled,
+button[data-disabled],
+[data-slot="button"][data-disabled] {
+	opacity: 1;
+	color: var(--fl-text-disabled);
+}
+
+:is([data-variant="default"], [data-variant="destructive"]):is(:disabled, [data-disabled]) {
+	background: var(--fl-control-alt);
+	box-shadow: none;
+}

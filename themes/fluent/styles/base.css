@@ -1,0 +1,89 @@
+/* ------------------------------------------------------------------------ */
+/* Base, focus, scrollbars, and dividers                                    */
+/* ------------------------------------------------------------------------ */
+
+html,
+body {
+	font-family: var(--fl-font);
+}
+
+/*
+ * Hyperion picks readable username colours by parsing the body's computed
+ * background colour as oklch. Chat sits on the content layer, so the colour
+ * matches that layer; the Mica tint is painted over it as an image.
+ */
+body {
+	background-color: oklch(0.982 0 0);
+	background-image: var(--fl-mica-tint);
+	color: var(--fl-text);
+}
+
+.dark body {
+	background-color: oklch(0.275 0 0);
+}
+
+::selection {
+	background: var(--fl-accent);
+	color: var(--fl-on-accent);
+}
+
+a[href^="http"]:not([data-bare]) {
+	color: var(--fl-accent-text);
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+code {
+	border-radius: 4px;
+	background: var(--fl-control-alt);
+	box-shadow: inset 0 0 0 1px var(--fl-card-stroke);
+}
+
+/* Fluent's focus visual: a 2px outer stroke in the text colour */
+button:focus-visible,
+a:focus-visible,
+[role="tab"]:focus-visible,
+[role="button"]:focus-visible,
+[role="radio"]:focus-visible,
+[role="checkbox"]:focus-visible,
+[role="switch"]:focus-visible {
+	outline: 2px solid var(--fl-text);
+	outline-offset: 1px;
+}
+
+/* Thin rounded scrollbars that thicken on hover */
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	border: 4px solid transparent;
+	border-radius: 999px;
+	background: var(--fl-strong-stroke) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	border-width: 3px;
+}
+
+.reverse-scroll[data-scrollbar="false"] ::-webkit-scrollbar,
+.tab-bar [role="tablist"]::-webkit-scrollbar {
+	display: none;
+}
+
+[data-slot="scroll-area-thumb"] {
+	background: var(--fl-strong-stroke);
+}
+
+[data-slot="separator"] {
+	background: var(--fl-divider);
+}
