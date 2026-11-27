@@ -52,7 +52,7 @@
 }
 
 /* The chat log is a sunken white text field. */
-.channel > .grow {
+.chat-container {
 	margin: 3px 3px 0;
 	padding: 2px;
 	background: var(--w95-window);
@@ -109,7 +109,7 @@
 	}
 }
 
-.channel > .p-2 {
+.chat-input-container {
 	padding: 4px 3px 3px;
 }
 

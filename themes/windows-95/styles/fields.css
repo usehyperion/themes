@@ -59,7 +59,7 @@
 	background-position: right 2px center;
 	background-repeat: no-repeat;
 
-	& > svg {
+	& .select-icon {
 		width: 16px;
 		visibility: hidden;
 	}

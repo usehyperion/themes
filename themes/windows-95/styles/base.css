@@ -25,8 +25,7 @@ body {
 }
 
 /* Small status dots and radio buttons are the only round things allowed. */
-[class~="rounded-full"][class*="size-1"],
-[class~="rounded-full"][class*="size-2"] {
+.status-dot {
 	border-radius: 9999px;
 }
 

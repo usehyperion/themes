@@ -72,7 +72,7 @@
 			color: var(--w95-gray-text);
 		}
 
-		& > span:last-child:not(:first-child) {
+		& .settings-result-count {
 			background: var(--w95-face);
 			color: var(--w95-text);
 		}

@@ -35,9 +35,10 @@
 
 main {
 	background: var(--w95-face);
+}
 
-	&.border-l {
-		border-left: 1px solid var(--w95-shadow);
-		box-shadow: inset 1px 0 var(--w95-hilite);
-	}
+/* Etched divider between the sidebar and the main area */
+.sidebar + main {
+	border-left: 1px solid var(--w95-shadow);
+	box-shadow: inset 1px 0 var(--w95-hilite);
 }

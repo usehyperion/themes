@@ -3,10 +3,10 @@
 /* ------------------------------------------------------------------------ */
 
 /* Push buttons: default, secondary, outline, and destructive variants */
-[class~="bg-fg"][class~="text-fg-inverse"],
-[class~="shadow-raised"],
-[class~="not-disabled:not-aria-disabled:hover:border-line-strong"],
-[class~="bg-danger/12"],
+[data-variant="default"],
+[data-variant="secondary"],
+[data-variant="outline"],
+[data-variant="destructive"],
 .jump-button,
 [data-slot="number-input-decrement"],
 [data-slot="number-input-increment"] {
@@ -31,17 +31,19 @@
 	}
 }
 
-/* Push buttons need breathing room the pixel font doesn't give them. */
-[class~="bg-fg"][class~="text-fg-inverse"]:not([class*="size-"]),
-[class~="shadow-raised"]:not([class*="size-"]),
-[class~="not-disabled:not-aria-disabled:hover:border-line-strong"]:not([class*="size-"]),
-[class~="bg-danger/12"]:not([class*="size-"]) {
+/* Text push buttons need breathing room the pixel font doesn't give them. */
+:is(
+		[data-variant="default"],
+		[data-variant="secondary"],
+		[data-variant="outline"],
+		[data-variant="destructive"]
+	):is([data-size="default"], [data-size="sm"], [data-size="lg"]) {
 	min-width: 75px;
 	padding-inline: 10px;
 }
 
 /* The default (primary) button carries the thick black frame. */
-[class~="bg-fg"][class~="text-fg-inverse"] {
+[data-variant="default"] {
 	box-shadow:
 		inset 0 0 0 1px var(--w95-dark),
 		inset -2px -2px var(--w95-dark),
@@ -56,12 +58,13 @@
 	}
 }
 
-[class~="bg-danger/12"] {
+[data-variant="destructive"],
+[data-variant="destructive"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
 	color: var(--danger);
 }
 
 /* Ghost buttons become flat toolbar buttons that pop up on hover. */
-[class~="data-open:bg-surface-3"] {
+[data-variant="ghost"] {
 	background: transparent;
 	color: var(--w95-text);
 	box-shadow: none;
@@ -99,6 +102,6 @@ button[aria-disabled="true"],
 }
 
 /* Inline text buttons read as hyperlinks. */
-[class~="decoration-dotted"] {
+[data-variant="inline"] {
 	color: #0000ff;
 }

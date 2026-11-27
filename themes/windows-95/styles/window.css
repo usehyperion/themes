@@ -3,7 +3,7 @@
 /* ------------------------------------------------------------------------ */
 
 /* The app itself is one big window. */
-div.h-screen:has(> .title-bar) {
+.app-window {
 	padding: 3px;
 	background: var(--w95-face);
 	box-shadow: var(--w95-window-frame);
@@ -15,7 +15,7 @@ div.h-screen:has(> .title-bar) {
 	color: var(--w95-hilite);
 
 	/* The caption text, next to the app icon */
-	& > div:first-child {
+	& .title-bar-brand {
 		gap: 6px;
 		color: var(--w95-hilite);
 
@@ -28,7 +28,7 @@ div.h-screen:has(> .title-bar) {
 	}
 
 	/* Caption toolbar buttons */
-	& [class~="data-open:bg-surface-3"] {
+	& [data-variant="ghost"] {
 		width: 22px;
 		height: 20px;
 		padding: 0;
@@ -50,7 +50,8 @@ div.h-screen:has(> .title-bar) {
 	}
 
 	/* The update button keeps its warning colour. */
-	& [class~="text-warning"] {
+	& .update-button,
+	& .update-button:hover:not(:disabled, [data-disabled]) {
 		color: var(--warning);
 	}
 }
@@ -97,7 +98,7 @@ div.h-screen:has(> .title-bar) {
 	}
 }
 
-.title-bar div:has(> [data-control]) {
+.window-controls {
 	align-items: center;
 	gap: 0;
 	padding-right: 4px;

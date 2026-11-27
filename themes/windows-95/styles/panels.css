@@ -39,7 +39,7 @@
 .pin-timer {
 	background: var(--w95-window);
 
-	& > div {
+	& .pin-timer-progress {
 		background: var(--w95-navy);
 	}
 }
